@@ -29,8 +29,8 @@ class MobiusStripConstraints(Constraints):
         sp.generate_relative_translation_constraint(top[1:], topleft, bottom[1:], bottomright, False)
         n_right = np.array([-1, 0])
         n_top = np.array([0, 1])
-        sp.generate_straight_line_constraint(left, n_right)
-        sp.generate_straight_line_constraint(right, n_right)
+        sp.generate_straight_line_constraint(left[:-1], n_right)
+        sp.generate_straight_line_constraint(right[:-1], n_right)
 
         sp.generate_fixed_constraints(np.array([bottomleft]), np.array([[-1, -1]]))
         sp.generate_fixed_constraints_x(np.array([topleft]), np.array([-1]))
